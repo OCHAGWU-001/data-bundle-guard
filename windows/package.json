@@ -1,0 +1,1 @@
+{"description":"OCHAGWU Data Bundle Guard for Windows. Built by Isaac Ochagwu Ijachi.","devDependencies":{"@neutralinojs/neu":"^11.8.0"},"name":"ochagwu-data-bundle-guard-windows","private":true,"scripts":{"build":"bash build-windows.sh"},"version":"1.0.0"}

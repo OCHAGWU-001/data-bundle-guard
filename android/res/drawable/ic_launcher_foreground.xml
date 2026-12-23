@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original adaptive-icon foreground: gold shield with signal bars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F2B705"
+        android:pathData="M24,18 h60 v34 l-30,38 l-30,-38 z"/>
+    <path android:fillColor="#0B4034"
+        android:pathData="M31,25 h46 v26 l-23,29 l-23,-29 z"/>
+    <path android:fillColor="#2EE6A8"
+        android:pathData="M40,58 v-8 h6 v8 z M49,58 v-14 h6 v14 z M58,58 v-20 h6 v20 z"/>
+    <path android:fillColor="#F2B705"
+        android:pathData="M67,58 v-26 h6 v26 z"/>
+</vector>

@@ -1,0 +1,15 @@
+node_modules/
+windows/bin/
+windows/dist/
+windows/resources/index.html
+windows/resources/style.css
+windows/resources/app.js
+windows/resources/seasonal.js
+windows/resources/guard-core.js
+windows/resources/neutralino.js
+android/obj/
+android/gen/
+android/assets/
+android/debug.keystore
+*.idsig
+__pycache__/

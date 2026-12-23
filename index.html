@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07332a">
+<title>OCHAGWU Data Bundle Guard — daily data budget</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app" aria-label="OCHAGWU Data Bundle Guard">
+  <header>
+    <div class="brand"><span class="shield" aria-hidden="true">🛡️</span>
+      <div><h1>OCHAGWU<br>Data Bundle Guard</h1>
+      <p class="tag" data-i18n="tagline"></p></div>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / Language">
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-pcm" aria-pressed="false">Pidgin</button>
+    </div>
+  </header>
+
+  <section id="welcome" class="card welcome" hidden>
+    <p data-i18n="welcome"></p>
+    <button id="welcome-btn" class="primary" data-i18n="welcomeBtn"></button>
+  </section>
+
+  <div id="alerts" aria-live="polite"></div>
+  <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+
+  <section class="card hero" aria-label="Bundle summary">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Data remaining ring">
+        <circle class="ring-bg" cx="100" cy="100" r="86"></circle>
+        <circle id="ring-fg" class="ring-fg" cx="100" cy="100" r="86"></circle>
+      </svg>
+      <div class="ring-centre">
+        <div id="hero-remaining" class="hero-num">—</div>
+        <div class="hero-label" data-i18n="remaining"></div>
+        <div id="hero-pct" class="hero-pct"></div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div id="hero-network" class="hero-network"></div>
+      <div id="hero-expiry" class="hero-expiry"></div>
+      <div class="budget-box">
+        <div class="budget-label" data-i18n="budgetToday"></div>
+        <div id="budget-amount" class="budget-amount">—</div>
+        <div id="budget-left" class="budget-left"></div>
+      </div>
+      <p id="projected" class="projected"></p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Statistics">
+    <div class="stat"><span id="st-total">—</span><small data-i18n="statTotal"></small></div>
+    <div class="stat"><span id="st-used">—</span><small data-i18n="statUsed"></small></div>
+    <div class="stat"><span id="st-today">—</span><small data-i18n="statToday"></small></div>
+    <div class="stat"><span id="st-days">—</span><small data-i18n="statDaysLeft"></small></div>
+    <div class="stat"><span id="st-planned">—</span><small data-i18n="statPlanned"></small></div>
+    <div class="stat"><span id="st-avg">—</span><small data-i18n="statAvg"></small></div>
+    <div class="stat"><span id="st-tomorrow">—</span><small data-i18n="statTomorrow"></small></div>
+    <div class="stat"><span id="st-costday">—</span><small data-i18n="statCostDay"></small></div>
+    <div class="stat"><span id="st-costgb">—</span><small data-i18n="statCostGB"></small></div>
+  </section>
+
+  <details id="setup-card" class="card" open>
+    <summary data-i18n="setupTitle"></summary>
+    <form id="bundle-form">
+      <label><span data-i18n="network"></span>
+        <input id="f-network" type="text" maxlength="40" autocomplete="off"></label>
+      <div class="row">
+        <label class="grow"><span data-i18n="size"></span>
+          <input id="f-size" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label><span>&nbsp;</span>
+          <select id="f-size-unit" aria-label="Size unit"><option>GB</option><option>MB</option></select></label>
+      </div>
+      <p class="hint" data-i18n="sizeHint"></p>
+      <div class="row">
+        <label class="grow"><span data-i18n="start"></span>
+          <input id="f-start" type="datetime-local" required></label>
+        <label class="grow"><span data-i18n="expiry"></span>
+          <input id="f-expiry" type="datetime-local" required></label>
+      </div>
+      <label><span data-i18n="cost"></span>
+        <input id="f-cost" type="number" min="0" step="any" inputmode="decimal"></label>
+      <div class="row">
+        <button type="submit" class="primary grow" data-i18n="saveBundle"></button>
+        <button type="button" id="btn-new-bundle" class="danger-outline" data-i18n="newBundle"></button>
+      </div>
+      <p id="bundle-err" class="err" role="alert"></p>
+    </form>
+  </details>
+
+  <section class="card" aria-label="Log usage">
+    <h2 data-i18n="logTitle"></h2>
+    <div class="quick"><span data-i18n="quickAdd"></span>
+      <button type="button" class="chip" data-quick="50">50 MB</button>
+      <button type="button" class="chip" data-quick="100">100 MB</button>
+      <button type="button" class="chip" data-quick="250">250 MB</button>
+      <button type="button" class="chip" data-quick="500">500 MB</button>
+      <button type="button" class="chip" data-quick="1024">1 GB</button>
+    </div>
+    <form id="usage-form">
+      <div class="row">
+        <label class="grow"><span data-i18n="amount"></span>
+          <input id="u-amount" type="number" min="0" step="any" inputmode="decimal" required></label>
+        <label><span>&nbsp;</span>
+          <select id="u-unit" aria-label="Amount unit"><option>MB</option><option>GB</option></select></label>
+        <label class="grow"><span data-i18n="when"></span>
+          <input id="u-date" type="date" required></label>
+      </div>
+      <label><span data-i18n="label"></span>
+        <input id="u-label" type="text" maxlength="60" autocomplete="off"></label>
+      <button type="submit" class="primary wide" data-i18n="addUsage"></button>
+      <p id="usage-err" class="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card" aria-label="History chart">
+    <h2 data-i18n="historyTitle"></h2>
+    <canvas id="chart" height="220" role="img" aria-label="Bar chart of daily data usage for the last 14 days"></canvas>
+    <p class="hint"><span class="swatch bar-swatch"></span> <span data-i18n="statToday"></span>
+      &nbsp; <span class="swatch line-swatch"></span> <span data-i18n="chartBudget"></span></p>
+    <p id="chart-empty" class="hint" data-i18n="chartEmpty"></p>
+    <ul id="chart-list" class="chart-list"></ul>
+  </section>
+
+  <section class="card" aria-label="Usage log">
+    <h2 data-i18n="entriesTitle"></h2>
+    <ul id="entries" class="entries"></ul>
+    <p id="no-entries" class="hint" data-i18n="noEntries"></p>
+  </section>
+
+  <section class="card" aria-label="Alerts">
+    <h2 data-i18n="alertsTitle"></h2>
+    <label><span data-i18n="warnAt"></span>
+      <select id="s-warn">
+        <option value="50">50%</option><option value="75">75%</option>
+        <option value="90">90%</option><option value="100">100%</option>
+      </select></label>
+    <label class="check"><input id="s-daily" type="checkbox">
+      <span data-i18n="dailyAlert"></span></label>
+    <button id="btn-notify" type="button" data-i18n="notifyBtn"></button>
+    <p class="hint" data-i18n="notifyNote"></p>
+  </section>
+
+  <section class="card" aria-label="Platform guidance">
+    <h2 data-i18n="platformTitle"></h2>
+    <p data-i18n="androidGuide"></p>
+    <div id="android-btns" class="row" hidden>
+      <button id="btn-usage-access" type="button" data-i18n="openUsageAccess"></button>
+      <button id="btn-data-usage" type="button" data-i18n="openDataUsage"></button>
+    </div>
+    <p data-i18n="windowsGuide"></p>
+  </section>
+
+  <section class="card tips" aria-label="Data saving tips">
+    <h2>💡 <span data-i18n="tipsTitle"></span></h2>
+    <p id="tip-text"></p>
+    <button id="btn-tip" type="button" data-i18n="nextTip"></button>
+  </section>
+
+  <section class="card premium" aria-label="Premium concept">
+    <h2>⭐ <span data-i18n="premiumTitle"></span></h2>
+    <p data-i18n="premiumBody"></p>
+  </section>
+
+  <section class="card" aria-label="Your data">
+    <h2 data-i18n="dataTitle"></h2>
+    <p class="hint" data-i18n="dataNote"></p>
+    <textarea id="backup" rows="4" aria-label="Backup text" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="btn-export" type="button" data-i18n="exportBtn"></button>
+      <button id="btn-copy" type="button" data-i18n="copyBtn"></button>
+      <button id="btn-import" type="button" data-i18n="importBtn"></button>
+      <button id="btn-clear" type="button" class="danger-outline" data-i18n="clearBtn"></button>
+    </div>
+  </section>
+
+  <footer data-i18n="footer"></footer>
+</main>
+<script src="guard-core.js"></script>
+<script src="seasonal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

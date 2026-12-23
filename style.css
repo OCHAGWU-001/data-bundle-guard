@@ -1,0 +1,101 @@
+:root{
+  --bg:#06231d; --bg2:#07332a; --card:#0b4034; --card2:#0e4d3f;
+  --ink:#f4fff9; --muted:#b9e4d2; --accent:#f2b705; --accent2:#2ee6a8;
+  --danger:#ff7a6b; --warn:#ffc24d; --good:#2ee6a8; --line:rgba(255,255,255,.14);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(160deg,var(--bg),var(--bg2) 55%,#0a4a3a);color:var(--ink);
+  min-height:100vh}
+.app{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.shield{font-size:52px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+h1{margin:0;font-size:clamp(26px,6vw,40px);line-height:1.05;letter-spacing:.5px}
+.tag{margin:6px 0 0;color:var(--muted);max-width:420px}
+.lang-toggle{display:flex;background:rgba(0,0,0,.3);border:1px solid var(--line);
+  border-radius:999px;padding:4px;gap:4px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);
+  padding:10px 18px;border-radius:999px;font-size:16px;cursor:pointer;min-height:44px}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#231a00;font-weight:700}
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.card h2{margin:0 0 12px;font-size:21px}
+details.card summary{font-size:21px;font-weight:700;cursor:pointer;padding:4px 0}
+.welcome{border-color:var(--accent)}
+.hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.ring-wrap{position:relative;width:210px;height:210px;flex:0 0 auto;margin:0 auto}
+.ring{width:210px;height:210px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:16}
+.ring-fg{fill:none;stroke:var(--accent2);stroke-width:16;stroke-linecap:round;
+  stroke-dasharray:540.4;stroke-dashoffset:540.4;transition:stroke-dashoffset .6s ease,stroke .3s}
+.ring-fg.low{stroke:var(--warn)} .ring-fg.critical{stroke:var(--danger)}
+.ring-centre{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero-num{font-size:38px;font-weight:800;line-height:1.05}
+.hero-label{color:var(--muted);font-size:14px}
+.hero-pct{color:var(--accent);font-weight:700;margin-top:4px}
+.hero-side{flex:1 1 260px;min-width:240px}
+.hero-network{font-size:20px;font-weight:700}
+.hero-expiry{color:var(--muted);margin:4px 0 14px}
+.budget-box{background:rgba(0,0,0,.28);border:1px solid var(--accent);border-radius:14px;padding:14px}
+.budget-label{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+.budget-amount{font-size:34px;font-weight:800}
+.budget-left{color:var(--muted)} .budget-left.over{color:var(--danger);font-weight:700}
+.projected{color:var(--muted);margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;
+  padding:14px;text-align:center}
+.stat span{display:block;font-size:22px;font-weight:800}
+.stat small{color:var(--muted)}
+label{display:block;margin:12px 0;font-weight:600}
+label span{display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.35);color:var(--ink);font-size:17px;min-height:48px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.grow{flex:1 1 160px}
+button{padding:13px 20px;border-radius:12px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(255,255,255,.08);color:var(--ink);font-size:16px;min-height:48px}
+button.primary{background:var(--accent);color:#231a00;font-weight:800;border-color:var(--accent)}
+button.wide{width:100%}
+button.danger-outline{color:var(--danger);border-color:var(--danger);background:transparent}
+.chip{padding:9px 14px;min-height:44px;border-radius:999px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;color:var(--muted)}
+.hint{color:var(--muted);font-size:14px}
+.err{color:var(--danger);min-height:20px;font-weight:600}
+.status-msg{color:var(--accent2);min-height:22px;font-weight:600;margin:8px 2px 0}
+.alert{border-radius:14px;padding:14px 16px;margin:12px 0;font-weight:600;border:1px solid}
+.alert.good{background:rgba(46,230,168,.14);border-color:var(--good)}
+.alert.warn{background:rgba(255,194,77,.15);border-color:var(--warn)}
+.alert.danger{background:rgba(255,122,107,.16);border-color:var(--danger)}
+#chart{width:100%;background:rgba(0,0,0,.25);border-radius:12px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}
+.bar-swatch{background:var(--accent2)} .line-swatch{background:var(--accent);height:4px}
+.chart-list{display:none}
+.entries{list-style:none;margin:0;padding:0}
+.entries li{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  padding:11px 4px;border-bottom:1px solid var(--line)}
+.entries .amt{font-weight:800;white-space:nowrap}
+.entries .meta{color:var(--muted);font-size:14px}
+.entries button{padding:8px 12px;min-height:40px}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:24px;height:24px;min-height:24px}
+.check span{margin:0}
+.tips p{font-size:18px;line-height:1.5}
+.premium{border-color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px}
+@media (max-width:560px){.hero-num{font-size:32px}.budget-amount{font-size:29px}
+  .shield{font-size:42px}.stats{grid-template-columns:repeat(2,1fr)}}
+/* Christmas seasonal theme (1–27 Dec, auto-off 28 Dec — seasonal.js) */
+.seasonal-banner{background:linear-gradient(90deg,#8f1d22,#14532d);color:#fff;text-align:center;
+  padding:12px;font-weight:700}
+.seasonal-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.seasonal-snow span{position:absolute;top:-30px;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+html.christmas-season body{background:linear-gradient(160deg,#12291f,#3d1220 60%,#14532d)}
+html.christmas-season .card{border-color:rgba(242,183,5,.45)}
+@media (prefers-reduced-motion:reduce){.seasonal-snow{display:none}
+  .ring-fg{transition:none}}
