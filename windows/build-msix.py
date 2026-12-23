@@ -9,10 +9,8 @@ DEFLATE blocks (Z_FULL_FLUSH per block), AppxBlockMap.xml with LfhSize,
 per-block compressed Size and SHA-256 of each uncompressed block.
 Unsigned: Microsoft Store re-signs on submission.
 
-IMPORTANT: Identity Name/Publisher below are PLACEHOLDERS. Before any
-Store submission, reserve the app name in Partner Center and replace
-Identity Name + Publisher with the exact values Partner Center issues
-for OCHAGWU, then rebuild. Do not submit with placeholder identity.
+Identity Name/Publisher are the exact Partner Center values for
+OCHAGWU Data Bundle Guard (fixed 23 Dec 2026).
 """
 import base64, binascii, hashlib, os, struct, sys, zlib
 
@@ -27,7 +25,7 @@ MANIFEST = """<?xml version="1.0" encoding="utf-8"?>
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
-  <Identity Name="OCHAGWU.DataBundleGuard" Publisher="CN=Isaac Ochagwu Ijachi"
+  <Identity Name="OCHAGWU.OCHAGWUDataBundleGuard" Publisher="CN=842A765F-A754-4A08-90F0-3826F04445FE"
     Version="{version}" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>OCHAGWU Data Bundle Guard</DisplayName>
@@ -143,7 +141,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "builds"), exist_ok=True)
     out = os.path.join(ROOT, "builds", f"OchagwuDataBundleGuard_{VERSION}_x64.msix")
     size = write_msix(out, entries)
-    print(out, size, "(unsigned; placeholder identity — see docstring)")
+    print(out, size, "(unsigned; Store identity OCHAGWU.OCHAGWUDataBundleGuard)")
 
 
 if __name__ == "__main__":
