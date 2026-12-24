@@ -180,4 +180,15 @@ ok(!/https?:\/\//.test(appJs), 'app.js makes no network calls');
 const i18nKeys = [...html.matchAll(/data-i18n="([A-Za-z]+)"/g)].map(m => m[1]);
 i18nKeys.forEach(k => ok(C.STRINGS.en[k] && C.STRINGS.pcm[k], 'i18n key ' + k));
 
+/* --- edge cases: historyByDay day-count sanitising --- */
+const histNow = new Date(2026, 11, 24, 12).getTime();
+eq(C.historyByDay([], NaN, histNow).length, 14);
+eq(C.historyByDay([], undefined, histNow).length, 14);
+eq(C.historyByDay([], 2.9, histNow).length, 2);
+eq(C.historyByDay([], 0, histNow).length, 14);
+eq(C.historyByDay([], -5, histNow).length, 14);
+eq(C.historyByDay([], 500, histNow).length, 90);
+eq(C.historyByDay([], '7', histNow).length, 7);
+eq(C.historyByDay([], 3, histNow)[2].dateKey, '2026-12-24');
+
 console.log('All ' + n + ' Data Bundle Guard tests passed.');

@@ -164,7 +164,9 @@
 
   /* ---------- history ---------- */
   function historyByDay(entries, days, now) {
-    days = Math.max(1, Math.min(90, days || 14));
+    days = Math.floor(Number(days));
+    if (!isFinite(days) || days < 1) days = 14;
+    days = Math.min(90, days);
     now = isFiniteNumber(now) ? now : Date.now();
     var byKey = {};
     (Array.isArray(entries) ? entries : []).forEach(function (e) {
