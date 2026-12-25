@@ -191,4 +191,14 @@ eq(C.historyByDay([], 500, histNow).length, 90);
 eq(C.historyByDay([], '7', histNow).length, 7);
 eq(C.historyByDay([], 3, histNow)[2].dateKey, '2026-12-24');
 
+/* --- edge cases (25 Dec 2026): unit case, unsorted import keeps newest --- */
+eq(C.toMB(2, 'gb'), 2048);
+eq(C.toMB(500, ' Mb '), 500);
+eq(C.toMB(2, 'TB'), null);
+const unsorted = C.sanitizeState({ entries: [
+  { id: 'new', mb: 10, at: histNow, label: 'newest' },
+  { id: 'old', mb: 10, at: histNow - 86400000, label: 'oldest' }] });
+eq(unsorted.entries[0].id, 'old');
+eq(unsorted.entries[1].id, 'new');
+
 console.log('All ' + n + ' Data Bundle Guard tests passed.');

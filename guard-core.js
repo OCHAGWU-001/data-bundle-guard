@@ -16,6 +16,7 @@
   function toMB(value, unit) {
     var v = Number(value);
     if (!isFiniteNumber(v) || v < 0) return null;
+    unit = String(unit || '').trim().toUpperCase();
     if (unit === 'GB') return v * MB_PER_GB;
     if (unit === 'MB') return v;
     return null;
@@ -208,7 +209,8 @@
         .map(function (e) {
           return { id: String(e.id || ''), mb: e.mb, at: e.at,
                    label: String(e.label || '').slice(0, 60) };
-        }).slice(-1000);
+        }).sort(function (a, b) { return a.at - b.at; }).slice(-1000);
+      /* sort first: an unsorted imported backup must keep its newest entries, not drop them */
     }
     if (raw.settings && typeof raw.settings === 'object') {
       if (THRESHOLDS.indexOf(raw.settings.warnAtPct) >= 0)
