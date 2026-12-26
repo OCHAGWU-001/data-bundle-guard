@@ -201,4 +201,10 @@ const unsorted = C.sanitizeState({ entries: [
 eq(unsorted.entries[0].id, 'old');
 eq(unsorted.entries[1].id, 'new');
 
+/* --- edge cases (26 Dec 2026): formatMB rounding boundary --- */
+eq(C.formatMB(1023.6), '1 GB');    // never "1024 MB"
+eq(C.formatMB(1023.4), '1023 MB');
+eq(C.formatMB(0.9999), '1 MB');    // never "1024 KB"
+eq(C.formatMB(-1023.6), '-1 GB');
+
 console.log('All ' + n + ' Data Bundle Guard tests passed.');

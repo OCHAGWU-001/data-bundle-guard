@@ -25,8 +25,12 @@
     if (!isFiniteNumber(mb)) return '—';
     var neg = mb < 0; var a = Math.abs(mb);
     var s;
-    if (a >= MB_PER_GB) s = trimNum(a / MB_PER_GB) + ' GB';
-    else if (a >= 1) s = trimNum(a) + ' MB';
+    // Promote at the rounding boundary too: 1023.6 MB must read "1 GB",
+    // never "1024 MB" (and 0.9999 MB "1 MB", never "1024 KB").
+    if (a >= MB_PER_GB || (a >= 1 && Math.round(a) >= MB_PER_GB))
+      s = trimNum(a / MB_PER_GB) + ' GB';
+    else if (a >= 1 || (a > 0 && Math.round(a * 1024) >= 1024))
+      s = trimNum(a) + ' MB';
     else if (a > 0) s = trimNum(a * 1024) + ' KB';
     else s = '0 MB';
     return (neg ? '-' : '') + s;
